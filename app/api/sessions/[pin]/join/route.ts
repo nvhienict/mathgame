@@ -7,7 +7,7 @@ export async function POST(request: Request, context: { params: Promise<{ pin: s
   try {
     const { pin } = await context.params;
     const body = (await request.json()) as { nickname?: string };
-    const result = joinSession(pin, body.nickname ?? "");
+    const result = await joinSession(pin, body.nickname ?? "");
     return NextResponse.json(result, { status: 201 });
   } catch (error) {
     return NextResponse.json(

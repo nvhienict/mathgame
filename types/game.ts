@@ -79,6 +79,7 @@ export interface GameSession {
   createdAt: number;
   questionStartedAt?: number;
   questionEndsAt?: number;
+  phaseEndsAt?: number;
 }
 
 export interface PublicQuestion {
@@ -104,6 +105,7 @@ export interface SessionSnapshot {
   createdAt: number;
   questionStartedAt?: number;
   questionEndsAt?: number;
+  phaseEndsAt?: number;
   winners: LeaderboardEntry[];
 }
 

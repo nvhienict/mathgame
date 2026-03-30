@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export async function POST(_: Request, context: { params: Promise<{ pin: string }> }) {
   try {
     const { pin } = await context.params;
-    const session = startGame(pin);
+    const session = await startGame(pin);
     return NextResponse.json(session);
   } catch (error) {
     return NextResponse.json(

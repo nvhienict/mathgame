@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { fetchJson } from "@/lib/api";
-import { getSocket } from "@/lib/socket";
 import type { SessionSnapshot } from "@/types/game";
 
 interface UseGameSessionOptions {
@@ -17,8 +16,9 @@ export function useGameSession({ pin, playerId }: UseGameSessionOptions) {
 
   useEffect(() => {
     let cancelled = false;
+    let timer: number | null = null;
 
-    async function load() {
+    async function load(isBackgroundRefresh = false) {
       try {
         const search = playerId ? `?playerId=${playerId}` : "";
         const nextSession = await fetchJson<SessionSnapshot>(`/api/sessions/${pin}${search}`);
@@ -31,7 +31,7 @@ export function useGameSession({ pin, playerId }: UseGameSessionOptions) {
           setError(loadError instanceof Error ? loadError.message : "Unable to load session.");
         }
       } finally {
-        if (!cancelled) {
+        if (!cancelled && !isBackgroundRefresh) {
           setLoading(false);
         }
       }
@@ -39,21 +39,15 @@ export function useGameSession({ pin, playerId }: UseGameSessionOptions) {
 
     load();
 
-    const socket = getSocket();
-    socket.emit("session:join", { pin, playerId });
-
-    const onSessionUpdate = (nextSession: SessionSnapshot) => {
-      if (nextSession.pin === pin) {
-        setSession(nextSession);
-      }
-    };
-
-    socket.on("session:update", onSessionUpdate);
+    timer = window.setInterval(() => {
+      load(true);
+    }, 2000);
 
     return () => {
       cancelled = true;
-      socket.emit("session:leave", { pin, playerId });
-      socket.off("session:update", onSessionUpdate);
+      if (timer) {
+        window.clearInterval(timer);
+      }
     };
   }, [pin, playerId]);
 

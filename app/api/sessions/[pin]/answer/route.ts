@@ -7,7 +7,7 @@ export async function POST(request: Request, context: { params: Promise<{ pin: s
   try {
     const { pin } = await context.params;
     const body = (await request.json()) as { playerId?: string; answerIndex?: number };
-    const session = submitAnswer(pin, body.playerId ?? "", Number(body.answerIndex));
+    const session = await submitAnswer(pin, body.playerId ?? "", Number(body.answerIndex));
     return NextResponse.json(session);
   } catch (error) {
     return NextResponse.json(

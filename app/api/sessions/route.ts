@@ -14,7 +14,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please choose a valid grade." }, { status: 400 });
     }
 
-    const session = createSession({
+    const session = await createSession({
       grade: grade as CreateSessionInput["grade"],
       topic
     });
