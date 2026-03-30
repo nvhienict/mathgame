@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-heading: "Trebuchet MS", "Avenir Next", "Gill Sans", sans-serif;
+  --font-body: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+body {
+  @apply min-h-screen bg-cream text-navyInk;
+  background-image:
+    radial-gradient(circle at top left, rgba(84, 198, 235, 0.28), transparent 22%),
+    radial-gradient(circle at top right, rgba(255, 184, 77, 0.25), transparent 24%),
+    linear-gradient(180deg, #fffdf7 0%, #f7fbff 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
